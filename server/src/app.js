@@ -51,7 +51,7 @@ app.use('/api', routes);
 // In production the same Express service can serve the built Vite app. This keeps
 // a single-service deployment (for example Render) working without a separate CDN.
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
-const clientDist = path.resolve(currentDir, '../../../client/dist');
+const clientDist = path.resolve(currentDir, '../../client/dist');
 if (config.nodeEnv === 'production' && fs.existsSync(clientDist)) {
   app.use(express.static(clientDist));
   app.get('*', (req, res, next) => {
