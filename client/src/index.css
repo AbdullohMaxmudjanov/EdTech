@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: light; }
+  .dark { color-scheme: dark; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-white text-navy-900 antialiased dark:bg-navy-950 dark:text-slate-100;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+  ::selection { @apply bg-gold-200 text-navy-900; }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; }
+  input, select, textarea { @apply outline-none; }
+}
+
+@layer components {
+  .container-aurelia { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+  .card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-card transition duration-300 dark:border-navy-800 dark:bg-navy-900; }
+  .card-hover { @apply hover:-translate-y-1 hover:shadow-soft; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-royal-600 text-white hover:bg-royal-700 active:scale-[0.98]; }
+  .btn-navy { @apply btn bg-navy-900 text-white hover:bg-navy-800 active:scale-[0.98] dark:bg-royal-600 dark:hover:bg-royal-500; }
+  .btn-gold { @apply btn bg-gold-300 text-navy-900 hover:bg-gold-400 active:scale-[0.98]; }
+  .btn-outline { @apply btn border border-slate-300 text-navy-800 hover:border-royal-500 hover:text-royal-600 dark:border-navy-700 dark:text-slate-200 dark:hover:border-royal-400; }
+  .btn-ghost { @apply btn text-navy-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-navy-800; }
+  .input { @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-navy-900 placeholder:text-slate-400 focus:border-royal-500 focus:ring-2 focus:ring-royal-500/15 dark:border-navy-700 dark:bg-navy-900 dark:text-slate-100; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-navy-800 dark:text-slate-200; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 dark:bg-navy-800 dark:text-slate-300; }
+  .section-title { @apply font-display text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl dark:text-white; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.2em] text-gold-600 dark:text-gold-300; }
+  .link { @apply text-royal-600 hover:text-royal-700 hover:underline dark:text-royal-300; }
+  .skeleton { @apply animate-pulse rounded-lg bg-slate-200 dark:bg-navy-800; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { @apply rounded-full bg-slate-300 dark:bg-navy-700; }
+::-webkit-scrollbar-track { @apply bg-transparent; }

@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: aurelia
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: npm install && npm install --prefix server && npm install --prefix client && npm --prefix client run build
+    startCommand: npm --prefix server start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

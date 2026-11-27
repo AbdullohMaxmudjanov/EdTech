@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+server/uploads/*
+!server/uploads/.gitkeep
+*.log
+.DS_Store
+coverage/
+*.tsbuildinfo
+*.local
+*.pem
+*.key
+id_rsa*
