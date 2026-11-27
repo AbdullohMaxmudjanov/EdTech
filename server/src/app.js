@@ -37,13 +37,17 @@ app.use('/uploads', express.static(uploadDir, {
   setHeaders: (res) => res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin'),
 }));
 
-app.use('/api', rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: 400,
-  standardHeaders: 'draft-7',
-  legacyHeaders: false,
-  message: { error: 'Too many requests. Please try again in a few minutes.' },
-}));
+// Rate limiting protects production. In development, repeated reloads and
+// automated checks should not lock the UI with 429 responses.
+if (config.nodeEnv === 'production') {
+  app.use('/api', rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 400,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    message: { error: 'Too many requests. Please try again in a few minutes.' },
+  }));
+}
 
 app.use('/api/v1', routes);
 app.use('/api', routes);

@@ -70,9 +70,13 @@ npm --prefix server run seed
 npm run dev:client
 ```
 
-Open **http://localhost:5173**. The API is at **http://localhost:5000/api/v1**; `/api` is an alias. Health check: `GET /api/v1/health`.
+Open **http://127.0.0.1:5173**. The API is at **http://127.0.0.1:5000/api/v1**; `/api` is an alias. Health check: `GET /api/v1/health`.
 
-> `MONGODB_URI` is required. The backend no longer falls back to `mongodb://127.0.0.1:27017` or starts an in-memory database. The automated test suite starts its own temporary MongoDB inside the test process only; production and development runs always use the configured URI.
+> The dev server binds to loopback (`127.0.0.1`) so Wi-Fi/VPN changes do not break module requests with `ERR_NETWORK_CHANGED`. Use `DEV_HOST=0.0.0.0 npm run dev:client` when you need LAN access (for example from a phone).
+
+> `MONGODB_URI` is required unless you explicitly opt into the local development database. The backend does not silently fall back to `mongodb://127.0.0.1:27017`. The automated test suite starts its own temporary MongoDB inside the test process only.
+>
+> **No Atlas credentials yet?** Set `USE_IN_MEMORY_DB=true` in `server/.env`. The API then starts its own MongoDB, persisted in the system temp folder (`<temp>/aurelia-mongo-data`) and seeds the demo accounts automatically. Keep this folder outside OneDrive/Dropbox: syncing MongoDB data files makes `mongod` unresponsive. This flag is ignored when `NODE_ENV=production`; to use Atlas again, set it to `false` and put a valid `MONGODB_URI` in `server/.env`.
 
 ### Demo accounts
 
@@ -97,6 +101,13 @@ Password for all of them: `Aurelia2026!` (override with `SEED_DEMO_PASSWORD`).
 | `npm run build` | Build the client |
 | `npm test` | Backend smoke tests (no external MongoDB required) |
 
+### Troubleshooting the dev server
+
+- **`ERR_NETWORK_CHANGED` on `/src/...` module requests:** the browser lost its connection while loading the page — usually a Wi-Fi roam, VPN connect/disconnect, or a proxy. Restart `npm run dev:client` and reopen **http://127.0.0.1:5173** (not a LAN IP). Make sure `127.0.0.1` and `localhost` are in the browser/OS proxy bypass list. This is a network condition, not a TypeScript/source error, so reloading once the connection is stable is enough.
+- **`404 /favicon.ico`:** an icon is served from `client/public/favicon.svg` and linked in `client/index.html`. If the 404 still appears, hard-reload (`Ctrl+Shift+R`) to clear the cached page.
+- **`http://127.0.0.1:5173` does not load:** check that Vite is running; `strictPort` is enabled, so a second dev server will fail instead of silently moving to port 5174.
+- **`/api/v1/...` returns 500 and the API log says `bad auth`:** `MONGODB_URI` in `server/.env` has wrong credentials (for example the literal `PAROLING` placeholder). Fix the password (URL-encode special characters) or set `USE_IN_MEMORY_DB=true` for a local seeded database.
+
 ---
 
 ## Environment variables
@@ -108,6 +119,7 @@ See `.env.example`, `server/.env.example` and `client/.env.example`.
 | `PORT` | `5000` | API port |
 | `NODE_ENV` | `development` | Runtime environment |
 | `MONGODB_URI` | **required** | MongoDB Atlas connection string set in `server/.env` |
+| `USE_IN_MEMORY_DB` | `false` | Dev-only: use and auto-seed a local MongoDB persisted in the system temp folder (ignored in production) |
 | `JWT_SECRET` | development fallback | Set a strong random value in production |
 | `JWT_EXPIRES_IN` | `7d` | Token lifetime |
 | `CLIENT_URL` | `http://localhost:5173` | Allowed browser origin |

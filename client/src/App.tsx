@@ -48,7 +48,7 @@ export default function App() {
         <LocaleProvider>
           <ToastProvider>
             <AuthProvider>
-              <BrowserRouter>
+              <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
                 <Routes>
                   <Route element={<PublicLayout />}>
                     <Route index element={<Home />} />

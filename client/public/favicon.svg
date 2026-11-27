@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Aurelia">
+  <rect width="64" height="64" rx="14" fill="#0b1b34"/>
+  <path fill="#e2bc4f" d="M32 9 55 53h-9.4L32 24.6 18.4 53H9L32 9Z"/>
+  <path fill="#e2bc4f" d="M23.2 40h17.6v6.4H23.2z"/>
+</svg>
